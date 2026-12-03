@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>확인 대화상자 — 유틸픽 디자인픽</title>
+<style>
+/* 바탕 — 밝은 화면 기본, 기기 설정이 어두우면 어두운 화면. <html class="dark"> 나 "light" 로 고정할 수 있어요. */
+:root{color-scheme:light;--bg:#f7f7f8;--surface:#ffffff;--surface-2:#f0f0f2;--surface-3:#e6e6ea;--fg:#18181b;--muted:#6b6b76;--border:#e4e4e7;
+  --accent:#0485f7;--accent-hover:#2b97f8;--accent-fg:#fcfcfc;--accent-soft:rgba(4,133,247,.14);--accent-soft-fg:#1e63ae;
+  --success:#12a150;--success-soft:rgba(18,161,80,.14);--success-soft-fg:#0e7a3d;
+  --warning:#e8930c;--warning-soft:rgba(245,165,36,.18);--warning-soft-fg:#8a5300;
+  --danger:#e5484d;--danger-soft:rgba(229,72,77,.14);--danger-soft-fg:#b4232a;
+  --shadow-surface:0 2px 4px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.06),0 0 1px rgba(0,0,0,.06);
+  --shadow-float:0 2px 8px rgba(0,0,0,.06),0 -6px 12px rgba(0,0,0,.03),0 14px 28px rgba(0,0,0,.08);
+  --shine:rgba(255,255,255,.65);
+  --ease:cubic-bezier(.32,.72,0,1);}
+@media (prefers-color-scheme:dark){:root:not(.light){color-scheme:dark;--bg:#0e0e11;--surface:#1b1b20;--surface-2:#25252b;--surface-3:#303037;--fg:#fafafa;--muted:#a1a1aa;--border:#2e2e35;
+  --accent:#0485f7;--accent-hover:#2b97f8;--accent-fg:#fcfcfc;--accent-soft:rgba(4,133,247,.2);--accent-soft-fg:#61a8fc;
+  --success:#17c964;--success-soft:rgba(23,201,100,.16);--success-soft-fg:#5fe39a;
+  --warning:#f5a524;--warning-soft:rgba(245,165,36,.16);--warning-soft-fg:#f7c26b;
+  --danger:#f2555a;--danger-soft:rgba(242,85,90,.16);--danger-soft-fg:#ff8a8e;
+  --shadow-surface:inset 0 0 0 1px rgba(255,255,255,.06);
+  --shadow-float:inset 0 0 0 1px rgba(255,255,255,.12),0 14px 28px rgba(0,0,0,.45);
+  --shine:rgba(255,255,255,.07);}}
+:root.dark{color-scheme:dark;--bg:#0e0e11;--surface:#1b1b20;--surface-2:#25252b;--surface-3:#303037;--fg:#fafafa;--muted:#a1a1aa;--border:#2e2e35;
+  --accent:#0485f7;--accent-hover:#2b97f8;--accent-fg:#fcfcfc;--accent-soft:rgba(4,133,247,.2);--accent-soft-fg:#61a8fc;
+  --success:#17c964;--success-soft:rgba(23,201,100,.16);--success-soft-fg:#5fe39a;
+  --warning:#f5a524;--warning-soft:rgba(245,165,36,.16);--warning-soft-fg:#f7c26b;
+  --danger:#f2555a;--danger-soft:rgba(242,85,90,.16);--danger-soft-fg:#ff8a8e;
+  --shadow-surface:inset 0 0 0 1px rgba(255,255,255,.06);
+  --shadow-float:inset 0 0 0 1px rgba(255,255,255,.12),0 14px 28px rgba(0,0,0,.45);
+  --shine:rgba(255,255,255,.07);}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);
+  font:15px/1.5 Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;
+  background:var(--surface-2);color:var(--fg);font-size:14px;font-weight:600;cursor:pointer;
+  transition:transform .25s ease,background-color .1s ease-out}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:var(--accent-fg)}
+.btn-danger{background:var(--danger);color:#fff}
+@media (hover:hover){.btn:hover{background:var(--surface-3)}.btn-primary:hover{background:var(--accent-hover)}.btn-danger:hover{background:color-mix(in oklab,var(--danger) 90%,#fff)}}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* 확인 대화상자 */
+.center{display:grid;justify-items:center;gap:12px}
+.result{margin:0;min-height:21px;color:var(--muted);font-size:14px}
+dialog{width:min(400px,calc(100vw - 32px));padding:24px;border:0;border-radius:24px;background:var(--surface);color:var(--fg);box-shadow:var(--shadow-float)}
+dialog[open]{animation:dialog-in .25s cubic-bezier(.25,.46,.45,.94)}
+dialog::backdrop{background:rgba(0,0,0,.5);animation:fade-in .15s ease-out}
+dialog.closing{animation:dialog-out .1s ease-out forwards}
+dialog.closing::backdrop{animation:fade-out .1s ease-out forwards}
+dialog h2{margin:0 0 8px;font-size:18px}
+dialog p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+@keyframes dialog-in{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+@keyframes dialog-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.95)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+</style>
+</head>
+<body>
+<div class="center">
+  <button class="btn" id="open">계정 삭제…</button>
+  <p class="result" id="result" aria-live="polite"></p>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+  <h2 id="dialog-title">계정을 지울까요?</h2>
+  <p id="dialog-desc">저장한 도구 14개와 메모가 모두 사라지고 되돌릴 수 없어요.</p>
+  <div class="actions">
+    <button class="btn" type="button" data-value="cancel" autofocus>취소</button>
+    <button class="btn btn-danger" type="button" data-value="ok">지우기</button>
+  </div>
+</dialog>
+<script>
+const dialog = document.getElementById('dialog');
+const result = document.getElementById('result');
+
+function close(value) {
+  if (!dialog.open || dialog.classList.contains('closing')) return;
+  dialog.classList.add('closing');
+  setTimeout(function () {
+    dialog.classList.remove('closing');
+    dialog.close();
+    result.textContent = value === 'ok' ? '지웠어요. (데모라 실제로는 아무것도 지우지 않아요)' : '취소했어요. 아무것도 바뀌지 않았어요.';
+  }, 100);
+}
+
+document.getElementById('open').addEventListener('click', function () {
+  result.textContent = '';
+  dialog.showModal();
+  dialog.querySelector('[data-value="cancel"]').focus();
+});
+dialog.addEventListener('click', function (event) {
+  const button = event.target.closest('[data-value]');
+  if (button) close(button.dataset.value);
+  else if (event.target === dialog) {
+    const box = dialog.getBoundingClientRect();
+    const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) close('cancel');
+  }
+});
+dialog.addEventListener('cancel', function (event) {
+  event.preventDefault();
+  close('cancel');
+});
+</script>
+</body>
+</html>

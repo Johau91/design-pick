@@ -1,0 +1,15 @@
+{
+  "name": "design-pick",
+  "description": "UtilPick Design Pick — UI feedback patterns for vibe coding (skill + MCP)",
+  "owner": {
+    "name": "UtilPick",
+    "url": "https://utilpick.com"
+  },
+  "plugins": [
+    {
+      "name": "design-pick",
+      "source": "./",
+      "description": "UI feedback patterns with craft tips, prompts and React + Tailwind code — 유틸픽 디자인픽"
+    }
+  ]
+}

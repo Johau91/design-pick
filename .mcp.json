@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "utilpick-design-pick": {
+      "type": "http",
+      "url": "https://utilpick.com/api/mcp"
+    }
+  }
+}

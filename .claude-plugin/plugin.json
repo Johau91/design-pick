@@ -1,0 +1,24 @@
+{
+  "name": "design-pick",
+  "description": "UI feedback patterns (toast, dialog, skeleton, …) with craft tips, prompts and React + Tailwind code — 유틸픽 디자인픽",
+  "version": "1.0.0",
+  "author": {
+    "name": "UtilPick",
+    "url": "https://utilpick.com"
+  },
+  "homepage": "https://utilpick.com/motion",
+  "repository": "https://github.com/Johau91/design-pick",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://utilpick.com/privacy",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "ui",
+    "design",
+    "react",
+    "tailwind",
+    "toast",
+    "dialog",
+    "skeleton",
+    "mcp"
+  ]
+}

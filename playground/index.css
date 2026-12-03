@@ -1,0 +1,14 @@
+@import "tailwindcss" source(none);
+@source "../patterns/**/*.tsx";
+@source "./**/*.tsx";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 유틸픽 데모 바탕(body)과 같은 글꼴·줄 간격. 패턴 파일은 이 값에 기대지 않습니다. */
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body {
+  font: 15px/1.5 Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
