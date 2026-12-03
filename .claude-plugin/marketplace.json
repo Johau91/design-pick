@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "design-pick",
-      "source": "./",
+      "source": "./plugin",
       "description": "UI feedback patterns with craft tips, prompts and React + Tailwind code — 유틸픽 디자인픽"
     }
   ]
