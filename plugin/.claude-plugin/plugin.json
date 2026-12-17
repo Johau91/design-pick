@@ -1,7 +1,7 @@
 {
   "name": "design-pick",
-  "description": "UI feedback patterns (toast, dialog, skeleton, …) with craft tips, prompts and React + Tailwind code — 유틸픽 디자인픽",
-  "version": "1.0.0",
+  "description": "form and feedback patterns (toast, dialog, skeleton, …) with craft tips, prompts and React + Tailwind code — 유틸픽 디자인픽",
+  "version": "1.1.0",
   "author": {
     "name": "UtilPick",
     "url": "https://utilpick.com"
@@ -19,6 +19,7 @@
     "toast",
     "dialog",
     "skeleton",
+    "forms",
     "mcp"
   ]
 }

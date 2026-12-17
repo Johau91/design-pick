@@ -11,6 +11,12 @@ import SkeletonLoadingDemo from '../patterns/skeleton-loading/SkeletonLoading';
 import UploadProgressDemo from '../patterns/upload-progress/UploadProgress';
 import EmptyStateDemo from '../patterns/empty-state/EmptyState';
 import CopyFeedbackDemo from '../patterns/copy-feedback/CopyFeedback';
+import ValidationInputDemo from '../patterns/validation-input/ValidationInput';
+import PasswordToggleDemo from '../patterns/password-toggle/PasswordToggle';
+import SearchAutocompleteDemo from '../patterns/search-autocomplete/SearchAutocomplete';
+import VerificationCodeDemo from '../patterns/verification-code/VerificationCode';
+import CharacterCountDemo from '../patterns/character-count/CharacterCount';
+import ToggleSwitchDemo from '../patterns/toggle-switch/ToggleSwitch';
 
 type Demo = { id: string; title: string; height: number; Component: ComponentType };
 
@@ -26,6 +32,12 @@ const demos: Demo[] = [
   { id: 'upload-progress', title: '진행 표시줄', height: 320, Component: UploadProgressDemo },
   { id: 'empty-state', title: '빈 화면 안내', height: 400, Component: EmptyStateDemo },
   { id: 'copy-feedback', title: '복사 완료 표시', height: 240, Component: CopyFeedbackDemo },
+  { id: 'validation-input', title: '검증 메시지 입력칸', height: 260, Component: ValidationInputDemo },
+  { id: 'password-toggle', title: '비밀번호 보기', height: 260, Component: PasswordToggleDemo },
+  { id: 'search-autocomplete', title: '검색 자동완성', height: 360, Component: SearchAutocompleteDemo },
+  { id: 'verification-code', title: '인증번호 입력', height: 260, Component: VerificationCodeDemo },
+  { id: 'character-count', title: '글자 수 세기 입력', height: 300, Component: CharacterCountDemo },
+  { id: 'toggle-switch', title: '토글 스위치', height: 240, Component: ToggleSwitchDemo },
 ];
 
 const params = new URLSearchParams(location.search);
