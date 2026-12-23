@@ -1,5 +1,7 @@
 # 디자인픽 Design Pick
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-johau91-design-pick-66889cf6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-johau91-design-pick-66889cf6)
+
 **바이브코딩으로 UI 만들 때 붙여 넣는 화면 패턴 모음.** 검색 자동완성, 인증번호 입력, 토스트처럼 자주 만드는 UI 16가지를 패턴마다 이렇게 담았어요.
 
 - 언제 쓰고 언제 피하는지
