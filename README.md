@@ -55,6 +55,8 @@ Cursor 는 `.cursor/mcp.json` 에 넣으세요.
 
 도구는 두 개예요: `list_design_patterns`(목록), `get_design_pattern`(요령·프롬프트·코드).
 
+Glama 커넥터 목록에도 올라가 있어요: [UtilPick Design Pick](https://glama.ai/mcp/connectors/kr.jhu/design-pick).
+
 **그 밖의 AI 도구** — [patterns.json](patterns.json) · [llms.txt](https://utilpick.com/llms.txt)
 
 ## 직접 돌려 보기
